@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Diana Shita</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-icons-font@v10/font/simple-icons.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px; /* Jarak aman saat berpindah antar section */
+        }
+
+        body {
+            background-color: #f3d2df;
+            color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 100px;
+            padding-bottom: 50px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, nav a {
+            font-family: 'Besley', serif;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        /* STYLING NAV BAR SLIM & COMPACT */
+        nav {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            width: 90%;
+            max-width: 850px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 6px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 6px 18px rgba(216, 112, 147, 0.15);
+        }
+
+        .nav-logo {
+            font-family: 'Besley', serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #d87093;
+            letter-spacing: 1px;
+            padding-left: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+        }
+
+        nav a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            padding: 5px 12px;
+            border-radius: 16px;
+        }
+
+        nav a:hover {
+            background-color: rgba(216, 112, 147, 0.2);
+            color: #1a1a1a;
+        }
+
+        nav a.active {
+            background-color: #d87093 !important;
+            color: #ffffff !important;
+            box-shadow: 0 3px 8px rgba(216, 112, 147, 0.3);
+        }
+
+        /* KARTU CONTAINER (POSISI PAS SAAT DIKLIK) */
+        .card {
+            width: 90%;
+            max-width: 850px;
+            margin-bottom: 40px; /* Jarak antar kartu lebih ideal */
+            scroll-margin-top: 100px; /* Mencegah kartu tertutup navbar */
+            border-radius: 20px;
+            padding: 40px;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            background: linear-gradient(135deg, #fcedf2 0%, #f8dae5 100%) !important;
+            border: 1.5px solid rgba(231, 161, 184, 0.5);
+            box-shadow: 0 12px 35px rgba(216, 112, 147, 0.28), 
+                        0 0 15px rgba(255, 255, 255, 0.6) inset;
+            
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .card.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ANIMASI KARTU */
+        .card-text h2, 
+        .card-text p, 
+        .card-image, 
+        .btn-container, 
+        .work-container,
+        .social-links-container,
+        .toolkit-container {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            backface-visibility: hidden;
+        }
+
+        .card.active .card-text h2 { opacity: 1; transform: translateY(0); transition-delay: 0.15s; }
+        .card.active .card-text p { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+        
+        .card.active .card-image,
+        .card.active .btn-container,
+        .card.active .work-container,
+        .card.active .social-links-container,
+        .card.active .toolkit-container {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.45s;
+        }
+
+        .card-text {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            flex: 1;
+        }
+
+        .card-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-text p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 600px;
+            color: #4a4a4a;
+        }
+
+        /* EFEK TYPEWRITER */
+        .typewriter-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #d87093;
+            margin-top: 5px;
+            min-height: 28px;
+            display: inline-block;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1rem;
+            background-color: #d87093;
+            animation: blink 0.7s infinite;
+            margin-left: 2px;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* GAMBAR KARTU */
+        .card-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.4);  
+            backdrop-filter: blur(12px);            
+            -webkit-backdrop-filter: blur(12px);   
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(216, 112, 147, 0.2),
+                        inset 0 0 15px rgba(255, 255, 255, 0.5); 
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card-image:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(216, 112, 147, 0.3),
+                        inset 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+
+        .card-image img {
+            width: 100%;
+            max-width: 240px;
+            height: auto;
+            border-radius: 16px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* TOOLKIT SECTION */
+        .toolkit-container {
+            margin-top: 15px;
+            margin-bottom: 5px;
+            width: 100%;
+        }
+
+        .toolkit-title {
+            font-size: 0.85rem !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888;
+            margin-bottom: 15px !important;
+        }
+
+        .toolkit-icons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .tool-direct-icon {
+            font-size: 2rem;
+            color: #2b2b2b;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tool-direct-icon:hover {
+            transform: translateY(-4px) scale(1.15);
+            color: #d87093;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .btn-solid {
+            display: inline-block;
+            background-color: #1a1a1a;
+            color: #ffffff !important;
+            padding: 10px 24px;
+            font-size: 0.9rem;
+            font-family: 'Besley', serif;
+            text-decoration: none !important;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-solid:hover {
+            background-color: #d87093;
+            border-color: #d87093;
+            color: #ffffff !important;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background-color: transparent;
+            color: #1a1a1a !important;
+            padding: 10px 24px;
+            font-size: 0.9rem;
+            font-family: 'Besley', serif;
+            text-decoration: none !important;
+            border: 1.5px solid #1a1a1a;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background-color: #e7a1b8;
+            border-color: #e7a1b8;
+            color: #ffffff !important;
+        }
+
+        .project-title {
+            font-family: 'Besley', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2b2b2b;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .project-subtitle {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .project-hint {
+            font-size: 0.85rem !important;
+            color: #d87093 !important;
+            font-weight: 600;
+            margin-bottom: 15px !important;
+        }
+
+        .work-container {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            height: 240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(216, 112, 147, 0.15);
+        }
+
+        .floating-item {
+            position: absolute;
+            width: 70px;
+            height: 95px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            filter: blur(1.5px) opacity(0.85);
+            transition: all 0.4s ease;
+            animation: floatAnim 4s ease-in-out infinite alternate;
+            cursor: pointer;
+        }
+
+        .floating-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .floating-item:hover {
+            filter: blur(0px) opacity(1);
+            transform: scale(1.1) !important;
+            z-index: 10;
+        }
+
+        .item-1 { top: 15px; left: 12%; animation-delay: 0s; }
+        .item-2 { top: 20px; right: 12%; animation-delay: 0.7s; }
+        .item-3 { top: 75px; left: 38%; animation-delay: 1.2s; }
+        .item-4 { bottom: 15px; left: 15%; animation-delay: 0.3s; }
+        .item-5 { bottom: 10px; left: 40%; animation-delay: 0.9s; }
+        .item-6 { bottom: 15px; right: 15%; animation-delay: 1.5s; }
+
+        @keyframes floatAnim {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .btn-view-work {
+            position: relative;
+            z-index: 5;
+            background-color: #1a1a1a;
+            color: #ffffff !important;
+            border: 1px solid #1a1a1a;
+            padding: 12px 28px;
+            font-size: 0.95rem;
+            font-family: 'Besley', serif;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .btn-view-work:hover {
+            background-color: #d87093;
+            border-color: #d87093;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(216, 112, 147, 0.4);
+        }
+
+        .work-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(20, 15, 18, 0.75);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-viewer-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 700px;
+            width: 90%;
+        }
+
+        .work-display-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: zoomIn 0.3s ease;
+        }
+
+        .work-display-card img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 16px;
+            background: #fcf8fa;
+        }
+
+        .work-info {
+            margin-top: 15px;
+        }
+
+        .work-info h3 {
+            font-size: 1.4rem;
+            color: #2b2b2b;
+            margin-bottom: 6px;
+        }
+
+        .work-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .nav-arrow {
+            background: #ffffff;
+            color: #2b2b2b;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .nav-arrow:hover {
+            background: #d87093;
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: #ffffff;
+            font-size: 40px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #f8dae5;
+        }
+
+        .social-links-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            background-color: #f7e6ed;
+            color: #1a1a1a;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            text-decoration: none !important;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 4px 10px rgba(216, 112, 147, 0.15);
+        }
+
+        .social-icon:hover {
+            background-color: #d87093;
+            color: #ffffff;
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 8px 18px rgba(216, 112, 147, 0.4);
+        }
+
+        footer {
+            margin-top: -10px;
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 5px 12px;
+            }
+            .nav-logo {
+                font-size: 0.85rem;
+            }
+            nav a {
+                padding: 5px 8px;
+                font-size: 0.75rem;
+            }
+            .modal-viewer-container {
+                gap: 8px;
+            }
+            .nav-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn-container {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn-solid, .btn-outline {
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR SLIM (INISIAL DS + MENU KANAN) -->
+    <nav>
+        <div class="nav-logo">DS</div>
+        <div class="nav-links">
+            <a href="#homepage" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#project" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HOMEPAGE -->
+    <section id="homepage" class="card">
+        <div class="card-text">
+            <h2>PORTFOLIO</h2>
+            <p style="font-weight: 700; letter-spacing: 0.5px; margin-bottom: 4px;">DIANA SHITA NURSYAMSU</p>
+
+            <div>
+                <span id="typewriter" class="typewriter-text"></span><span class="cursor"></span>
+            </div>
+        </div>
+        <div class="card-image">
+            <img src="./diana_formal.png" alt="Foto Profil/Cover">
+        </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="about" class="card">
+        <div class="card-image">
+            <img src="./diana_selfie.png" alt="About Me">
+        </div>
+        <div class="card-text">
+            <h2>About Me</h2>
+            <p>Hello! I'm a Psychology student passionate about creating impactful visual content. I enjoy turning creative ideas into visually appealing designs that communicate messages clearly and creatively.</p>
+            
+            <div class="toolkit-container">
+                <p class="toolkit-title">My Toolkit</p>
+                <div class="toolkit-icons">
+                    <span class="tool-direct-icon" title="Canva"><i class="si si-canva"></i></span>
+                    <span class="tool-direct-icon" title="CapCut">
+                        <img src="./logo cpct.jpeg" alt="CapCut" style="width: 1.8rem; height: 1.8rem; object-fit: contain;">
+                    </span>
+                    <span class="tool-direct-icon" title="Adobe Photoshop"><i class="si si-adobephotoshop"></i></span>
+                    <span class="tool-direct-icon" title="VS Code"><i class="si si-visualstudiocode"></i></span>
+                    <span class="tool-direct-icon" title="HTML5"><i class="fa-brands fa-html5"></i></span>
+                    <span class="tool-direct-icon" title="python"><i class="fa-brands fa-python"></i>/span>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <a href="./CV_Diana_Shita_Nursyamsu.pdf" target="_blank" class="btn-solid">Download CV</a>
+                <a href="#contact" class="btn-outline">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="project" class="card" style="min-height: 450px; padding: 40px; justify-content: center;">
+        <div class="card-text">
+            <h2 class="project-title">MY PROJECT</h2>
+            <p class="project-subtitle">A collection of infographics and visual designs that I have worked on.</p>
+            <p class="project-hint"><i class="fa-solid fa-arrow-pointer"></i> (Click on any image to view details)</p>
+            
+            <div class="work-container">
+                <div class="floating-item item-1" onclick="openWorkViewer(0)"><img src="./WhatsApp Image 2026-07-30 at 1.05.44 PM.jpeg" alt="Work 1"></div>
+                <div class="floating-item item-2" onclick="openWorkViewer(1)"><img src="./WhatsApp Image 2026-07-30 at 1.05.45 PM.jpeg" alt="Work 2"></div>
+                <div class="floating-item item-3" onclick="openWorkViewer(2)"><img src="./poster kampanye kesehatan mental.jpeg" alt="Work 3"></div>
+                <div class="floating-item item-4" onclick="openWorkViewer(3)"><img src="./poster lingkungan hidup.jpeg" alt="Work 4"></div>
+                <div class="floating-item item-5" onclick="openWorkViewer(4)"><img src="./infografis literasi digital.jpeg" alt="Work 5"></div>
+                <div class="floating-item item-6" onclick="openWorkViewer(5)"><img src="./poster moderasi.jpeg" alt="Work 6"></div>
+
+                <button class="btn-view-work" onclick="openWorkViewer(0)">View work</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL VIEWER -->
+    <div id="workModal" class="work-modal">
+        <span class="modal-close" onclick="closeWorkViewer()">&times;</span>
+        <div class="modal-viewer-container">
+            <button class="nav-arrow prev-arrow" onclick="changeSlide(-1)">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="work-display-card">
+                <img id="viewerImg" src="" alt="Work Detail">
+                <div class="work-info">
+                    <h3 id="viewerTitle">Judul Karya</h3>
+                    <p id="viewerDesc">Deskripsi karya akan tampil di sini.</p>
+                </div>
+            </div>
+
+            <button class="nav-arrow next-arrow" onclick="changeSlide(1)">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card">
+        <div class="card-text">
+            <h2>Let's Connect</h2>
+            <p>Interested in working together? Whether you have a project, a collaboration opportunity, or just want to say hello, feel free to reach out through the platforms below.</p>
+            
+            <div class="social-links-container">
+                <a href="mailto:dianashitanursyamsu@gmail.com" target="_blank" class="social-icon" title="Email">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+                <a href="https://www.instagram.com/naasnshne?stkn=MWZwNW44c2lwcHhwag==" target="_blank" class="social-icon" title="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/diana-shita-nursyamsu-370061370?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-icon" title="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/dianashita" target="_blank" class="social-icon" title="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const myWorks = [
+            {
+                img: "./WhatsApp Image 2026-07-30 at 1.05.44 PM.jpeg",
+                title: "Apa Itu Bipolar Disorder?",
+                desc: "Infografis edukatif mengenai penjelasan umum dan gejala bipolar disorder."
+            },
+            {
+                img: "./WhatsApp Image 2026-07-30 at 1.05.45 PM.jpeg",
+                title: "Cara Mencegah Stres",
+                desc: "Panduan visual praktis untuk mengelola stres harian secara efektif."
+            },
+            {
+                img: "./poster kampanye kesehatan mental.jpeg",
+                title: "Self Diagnosis Mental Health",
+                desc: "Poster edukasi tentang bahaya melakukan self-diagnosis kesehatan mental."
+            },
+            {
+                img: "./poster lingkungan hidup.jpeg",
+                title: "Tanam Pohon Masa Depan",
+                desc: "Desain kampanye lingkungan hidup untuk pelestarian alam."
+            },
+            {
+                img: "./infografis literasi digital.jpeg",
+                title: "Media Literasi Era Digital",
+                desc: "Infografis mengenai pentingnya pemahaman literasi media digital di masyarakat."
+            },
+            {
+                img: "./poster moderasi.jpeg",
+                title: "Moderasi Beragama",
+                desc: "Desain poster mengenai toleransi dan sikap moderasi dalam kehidupan bermasyarakat."
+            }
+        ];
+
+        let currentIndex = 0;
+        function openWorkViewer(index = 0) {
+            currentIndex = index;
+            updateViewerContent();
+            document.getElementById('workModal').style.display = 'flex';
+        }
+
+        function closeWorkViewer() {
+            document.getElementById('workModal').style.display = 'none';
+        }
+
+        function updateViewerContent() {
+            const item = myWorks[currentIndex];
+            document.getElementById('viewerImg').src = item.img;
+            document.getElementById('viewerTitle').innerText = item.title;
+            document.getElementById('viewerDesc').innerText = item.desc;
+        }
+
+        function changeSlide(direction) {
+            currentIndex += direction;
+            if (currentIndex < 0) {
+                currentIndex = myWorks.length - 1;
+            } else if (currentIndex >= myWorks.length) {
+                currentIndex = 0;
+            }
+            updateViewerContent();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('workModal');
+            if (event.target === modal) {
+                closeWorkViewer();
+            }
+        }
+
+        const words = ["Psychology Student", "Interested in Design"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterElement = document.getElementById("typewriter");
+
+        function typeEffect() {
+            const currentWord = words[wordIndex];
+            
+            if (isDeleting) {
+                typewriterElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                typeSpeed = 1800; 
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typeSpeed = 400; 
+            }
+
+            setTimeout(typeEffect, typeSpeed);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            typeEffect();
+
+            const cards = document.querySelectorAll('.card');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const cardObserverOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -25px 0px"
+            };
+
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    } else {
+                        entry.target.classList.remove('active');
+                    }
+                });
+            }, cardObserverOptions);
+
+            cards.forEach(card => cardObserver.observe(card));
+
+            const navObserverOptions = {
+                threshold: 0.35
+            };
+
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        const activeLink = document.querySelector(`nav a[href="#${id}"]`);
+                        if (activeLink) {
+                            activeLink.classList.add('active');
+                        }
+                    }
+                });
+            }, navObserverOptions);
+
+            cards.forEach(card => navObserver.observe(card));
+        });
+    </script>
+
+<footer>
+        <p>&copy; 2026 Diana Shita Nursyamsu. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
